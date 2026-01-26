@@ -1,0 +1,246 @@
+.parametres-page {
+  min-height: 100vh;
+  background: #f3f4f6;
+  padding-bottom: 100px;
+}
+
+.page-header {
+  background: #3b82f6;
+  color: white;
+  padding: 20px;
+  padding-top: max(20px, env(safe-area-inset-top));
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.page-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Settings section */
+.settings-section {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.settings-section h2 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #374151;
+}
+
+.section-desc {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Form elements */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.save-btn:disabled {
+  background: #10b981;
+}
+
+/* Sync section */
+.sync-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sync-info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sync-count {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f59e0b;
+}
+
+.sync-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.sync-btn {
+  padding: 10px 16px;
+  background: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sync-btn:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.sync-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+/* Backup buttons */
+.backup-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.backup-btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.backup-btn:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.backup-btn.export {
+  color: #3b82f6;
+}
+
+.backup-btn.import {
+  color: #10b981;
+}
+
+/* Patron list */
+.patron-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.patron-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.patron-name {
+  flex: 0 0 100px;
+}
+
+.patron-email {
+  flex: 1;
+}
+
+.remove-patron-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.remove-patron-btn:hover {
+  background: #fecaca;
+}
+
+.add-patron-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 2px dashed #86efac;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-patron-btn:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+
+/* App info */
+.app-info {
+  text-align: center;
+}
+
+.app-info p {
+  margin: 4px 0;
+}
