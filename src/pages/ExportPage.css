@@ -220,3 +220,113 @@
 .export-instructions li:last-child {
   margin-bottom: 0;
 }
+
+/* Email section */
+.email-section {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.email-section h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #374151;
+}
+
+.email-hint {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.email-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.email-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.email-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.email-btn.comptable {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.email-btn.comptable:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.email-btn.patron {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.email-btn.patron:hover:not(:disabled) {
+  background: #ecfdf5;
+}
+
+.email-btn-icon {
+  font-size: 20px;
+}
+
+.email-btn-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-btn-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.email-btn-email {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.patron-individual-emails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.email-btn-small {
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.email-btn-small:hover:not(:disabled) {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.email-btn-small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
