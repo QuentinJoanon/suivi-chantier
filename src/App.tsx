@@ -4,6 +4,7 @@ import { Navigation } from './components/Navigation';
 import { SaisiePage } from './pages/SaisiePage';
 import { CalendrierPage } from './pages/CalendrierPage';
 import { ExportPage } from './pages/ExportPage';
+import { GestionPage } from './pages/GestionPage';
 import { ParametresPage } from './pages/ParametresPage';
 import { syncFromSheet } from './services/googleSheets';
 import './App.css';
@@ -51,6 +52,7 @@ function AppRoutes() {
         <Route path="/" element={<SaisiePage />} />
         <Route path="/calendrier" element={<CalendrierPage />} />
         <Route path="/export" element={<ExportPage />} />
+        <Route path="/gestion" element={<GestionPage />} />
         <Route path="/parametres" element={<ParametresPage />} />
       </Routes>
       <Navigation />

@@ -150,13 +150,24 @@ export function ParametresPage() {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Token secret</label>
+            <label className="form-label">Token secret (Employé)</label>
             <input
               type="password"
               className="form-input"
               value={config.secretToken || ''}
               onChange={(e) => handleChange('secretToken', e.target.value)}
-              placeholder="Votre token secret"
+              placeholder="Token pour la saisie"
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Token Patron (Admin)</label>
+            <input
+              type="password"
+              className="form-input"
+              value={config.tokenPatron || ''}
+              onChange={(e) => handleChange('tokenPatron', e.target.value)}
+              placeholder="Débloque la gestion globale"
             />
           </div>
 

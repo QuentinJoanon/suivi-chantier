@@ -9,6 +9,7 @@ export interface DayEntry {
   type: EntryType;
   hours?: number; // Durée en heures (par tranches de 0.25 = 15 min)
   missions?: string;
+  employee: string; // Nom du salarié (lié à la config locale)
   synced: boolean; // Si envoyé à Google Sheets
   createdAt: string;
   updatedAt: string;
@@ -30,6 +31,7 @@ export interface AppConfig {
   pin?: string;
   googleScriptUrl?: string;
   secretToken?: string;
+  tokenPatron?: string; // Token pour débloquer la vue gestion globale
   comptableEmail?: string;
   patronEmail?: string; // Déprécié - utiliser patronContacts
   patronContacts: PatronContact[];
@@ -37,7 +39,7 @@ export interface AppConfig {
   reminderTime: string; // Format HH:MM
   // Infos pour les PDFs
   entreprise?: string;
-  nomSalarie?: string;
+  nomSalarie?: string; // Nom stocké localement
 }
 
 export interface MonthSummary {

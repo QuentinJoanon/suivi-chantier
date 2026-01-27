@@ -55,6 +55,7 @@ export async function syncEntryToSheet(entry: DayEntry): Promise<SyncResult> {
         data: {
           id: entry.id,
           date: entry.date,
+          employee: entry.employee, // Ajout du salarié
           type: entry.type,
           hours: entry.hours || '',
           missions: entry.missions || '',
@@ -95,7 +96,6 @@ export async function syncPendingEntries(): Promise<{ synced: number; failed: nu
 
 export async function deleteEntryFromSheet(id: string): Promise<SyncResult> {
   const config = getConfig();
-  console.log('Tentative de suppression, ID:', id);
 
   if (!config.googleScriptUrl || !config.secretToken) {
     return { success: false, error: 'Google Sheets non configuré' };
@@ -136,6 +136,11 @@ export async function fetchEntriesFromSheet(): Promise<DayEntry[] | null> {
     const url = new URL(config.googleScriptUrl);
     url.searchParams.append('token', config.secretToken);
     url.searchParams.append('action', 'getEntries');
+    
+    // Filtrage par nom d'employé (si défini)
+    if (config.nomSalarie) {
+      url.searchParams.append('employeeName', config.nomSalarie);
+    }
 
     const response = await fetch(url.toString());
 
@@ -148,6 +153,35 @@ export async function fetchEntriesFromSheet(): Promise<DayEntry[] | null> {
     return data.entries || [];
   } catch (error) {
     console.error('Erreur fetch Google Sheets:', error);
+    return null;
+  }
+}
+
+/**
+ * Récupère TOUTES les entrées de TOUS les salariés (Mode Patron)
+ */
+export async function fetchGlobalEntriesFromSheet(): Promise<DayEntry[] | null> {
+  const config = getConfig();
+
+  if (!config.googleScriptUrl || !config.tokenPatron) {
+    return null;
+  }
+
+  try {
+    const url = new URL(config.googleScriptUrl);
+    url.searchParams.append('token', config.tokenPatron); // Utilisation du token patron
+    url.searchParams.append('action', 'getAllEntries');
+
+    const response = await fetch(url.toString());
+
+    if (!response.ok) {
+      throw new Error('Erreur serveur');
+    }
+
+    const data = await response.json();
+    return data.entries || [];
+  } catch (error) {
+    console.error('Erreur fetch Global Google Sheets:', error);
     return null;
   }
 }
@@ -168,6 +202,7 @@ export async function syncFromSheet(): Promise<{ success: boolean; count: number
   const formattedEntries: DayEntry[] = sheetEntries.map((entry: any) => ({
     id: String(entry.id || ''),
     date: normalizeDate(entry.date),
+    employee: String(entry.employee || ''), // Récupération du salarié
     type: (entry.type as DayEntry['type']) || 'Travail',
     hours: entry.hours ? Number(entry.hours) : undefined,
     missions: entry.missions ? String(entry.missions) : undefined,
@@ -181,4 +216,3 @@ export async function syncFromSheet(): Promise<{ success: boolean; count: number
 
   return { success: true, count: formattedEntries.length };
 }
-

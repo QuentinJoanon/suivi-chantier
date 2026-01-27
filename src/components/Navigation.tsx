@@ -1,7 +1,11 @@
 import { NavLink } from 'react-router-dom';
+import { getConfig } from '../services/storage';
 import './Navigation.css';
 
 export function Navigation() {
+  const config = getConfig();
+  const showGestion = !!config.tokenPatron;
+
   return (
     <nav className="bottom-nav">
       <NavLink to="/" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
@@ -18,6 +22,15 @@ export function Navigation() {
         </svg>
         <span>Calendrier</span>
       </NavLink>
+
+      {showGestion && (
+        <NavLink to="/gestion" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-5h2v2h-2zm0-8h2v6h-2z"/>
+          </svg>
+          <span>Gestion</span>
+        </NavLink>
+      )}
 
       <NavLink to="/export" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
         <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">

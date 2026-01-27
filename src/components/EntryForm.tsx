@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { DayEntry, EntryType } from '../types';
+import { getConfig } from '../services/storage';
 import { DurationSelector } from './DurationSelector';
 import './EntryForm.css';
 
@@ -35,12 +36,14 @@ export function EntryForm({ selectedDate, existingEntry, onSave, onCancel, onDel
   }, [existingEntry]);
 
   const handleSubmit = () => {
+    const config = getConfig();
     const entry: DayEntry = {
       id: existingEntry?.id || `${selectedDate}-${Date.now()}`,
       date: selectedDate,
       type,
       hours: type === 'Travail' ? hours : undefined,
       missions: type === 'Travail' ? missions : undefined,
+      employee: config.nomSalarie || '', // Identité du salarié
       synced: false,
       createdAt: existingEntry?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
