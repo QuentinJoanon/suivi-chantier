@@ -9,7 +9,6 @@
  * 5. Déployer en tant qu'application web (Déployer > Nouvelle déploiement)
  *    - Exécuter en tant que: Moi
  *    - Qui a accès: Tout le monde
- * 6. Copier l'URL du déploiement dans l'application
  */
 
 // ============================================
@@ -26,16 +25,13 @@ const SHEET_NAME = 'Donnees'; // Nom de l'onglet avec les données
 
 /**
  * Traite les requêtes POST (ajout/modification d'entrées)
- * Accessible avec TOKEN_SECRET (Employés) ou TOKEN_PATRON (Patron qui saisit ses heures)
  */
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
-    Logger.log('doPost reçu - Action: ' + data.action);
-
-    // Vérification du token (L'un ou l'autre est valide pour écrire)
+    
+    // Vérification du token
     if (data.token !== TOKEN_SECRET && data.token !== TOKEN_PATRON) {
-      Logger.log('Token invalide');
       return createResponse({ error: 'Token invalide' }, 401);
     }
 
@@ -80,7 +76,7 @@ function doGet(e) {
     switch (action) {
       case 'getEntries':
         const month = e.parameter.month;
-        const employeeName = e.parameter.employeeName; // Nouveau paramètre
+        const employeeName = e.parameter.employeeName;
         return getEntries(month, employeeName);
       case 'getStats':
         return getStats();
@@ -96,11 +92,84 @@ function doGet(e) {
 // FONCTIONS CRUD
 // ============================================
 
-// ... (addEntry, updateEntry, deleteEntry inchangés) ...
+function addEntry(data) {
+  const sheet = getDataSheet();
+  const existingRow = findRowById(sheet, data.id);
+
+  const date = new Date(data.date);
+  const weekNum = getWeekNumber(date);
+  const monthStr = Utilities.formatDate(date, 'Europe/Paris', 'MM-yyyy');
+
+  const rowData = [
+    data.id || Utilities.getUuid(),
+    data.date,
+    data.employee || 'Inconnu',
+    data.type,
+    data.hours || '',
+    data.missions || '',
+    weekNum,
+    monthStr,
+    false
+  ];
+
+  if (existingRow) {
+    const range = sheet.getRange(existingRow, 1, 1, rowData.length);
+    range.setValues([rowData]);
+  } else {
+    sheet.appendRow(rowData);
+  }
+
+  sortSheetByDate(sheet);
+  return createResponse({ success: true, id: rowData[0] });
+}
+
+function updateEntry(data) {
+  return addEntry(data);
+}
+
+function deleteEntry(data) {
+  const sheet = getDataSheet();
+  const row = findRowById(sheet, data.id);
+  if (row) {
+    sheet.deleteRow(row);
+    return createResponse({ success: true });
+  }
+  return createResponse({ error: 'Entrée non trouvée' }, 404);
+}
 
 /**
- * Récupère les entrées (Mode Standard)
- * Filtre par nom d'employé si fourni (Sécurité "douce")
+ * Récupère TOUTES les entrées (Mode Patron)
+ */
+function getAllEntries(month) {
+  const sheet = getDataSheet();
+  const data = sheet.getDataRange().getValues();
+
+  if (data.length <= 1) {
+    return createResponse({ entries: [] });
+  }
+
+  const entries = [];
+  for (let i = 1; i < data.length; i++) {
+    const row = data[i];
+    if (month && row[7] !== month) continue;
+
+    entries.push({
+      id: row[0],
+      date: row[1],
+      employee: row[2],
+      type: row[3],
+      hours: row[4],
+      missions: row[5],
+      weekNumber: row[6],
+      month: row[7],
+      pdfGenerated: row[8]
+    });
+  }
+  return createResponse({ entries: entries });
+}
+
+/**
+ * Récupère les entrées (Mode Standard filtré)
  */
 function getEntries(month, employeeName) {
   const sheet = getDataSheet();
@@ -111,23 +180,14 @@ function getEntries(month, employeeName) {
   }
 
   const entries = [];
-
   for (let i = 1; i < data.length; i++) {
     const row = data[i];
+    if (month && row[7] !== month) continue;
 
-    // 1. Filtrer par mois si spécifié (Index 7 = Mois)
-    if (month && row[7] !== month) {
-      continue;
-    }
-
-    // 2. Filtrer par employé si spécifié (Index 2 = Employé)
-    // On compare les chaînes nettoyées (trim) pour éviter les erreurs d'espaces
     if (employeeName) {
       const rowName = String(row[2]).trim().toLowerCase();
       const searchName = String(employeeName).trim().toLowerCase();
-      if (rowName !== searchName) {
-        continue;
-      }
+      if (rowName !== searchName) continue;
     }
 
     entries.push({
@@ -142,14 +202,12 @@ function getEntries(month, employeeName) {
       pdfGenerated: row[8]
     });
   }
-
   return createResponse({ entries: entries });
 }
 
 function getStats() {
   const sheet = getDataSheet();
   const data = sheet.getDataRange().getValues();
-  // Calcul stats globales simple
   let totalHours = 0;
   for (let i = 1; i < data.length; i++) {
     if (data[i][3] === 'Travail') {
@@ -160,7 +218,7 @@ function getStats() {
 }
 
 // ============================================
-// FONCTIONS UTILITAIRES
+// UTILITAIRES
 // ============================================
 
 function getDataSheet() {
@@ -206,11 +264,6 @@ function createResponse(data, statusCode) {
   return output;
 }
 
-// ============================================
-// SETUP
-// ============================================
-
 function setup() {
   getDataSheet();
-  Logger.log('Setup terminé.');
 }

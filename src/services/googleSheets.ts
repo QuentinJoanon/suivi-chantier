@@ -172,6 +172,8 @@ export async function fetchGlobalEntriesFromSheet(): Promise<DayEntry[] | null> 
     url.searchParams.append('token', config.tokenPatron); // Utilisation du token patron
     url.searchParams.append('action', 'getAllEntries');
 
+    console.log('Appel Gestion Globale:', url.toString()); // DEBUG: Vérifier l'URL
+
     const response = await fetch(url.toString());
 
     if (!response.ok) {

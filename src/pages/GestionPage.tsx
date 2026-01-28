@@ -11,15 +11,25 @@ export function GestionPage() {
   const loadData = async () => {
     setIsLoading(true);
     setError(null);
-    const data = await fetchGlobalEntriesFromSheet();
-    if (data) {
-      // Trier par date décroissante (plus récent en haut)
-      const sorted = [...data].sort((a, b) => b.date.localeCompare(a.date));
-      setEntries(sorted);
-    } else {
-      setError('Impossible de récupérer les données. Vérifiez votre Token Patron.');
+    try {
+      const data = await fetchGlobalEntriesFromSheet();
+      console.log('Données Gestion reçues:', data); // Log pour débogage
+      
+      if (data) {
+        // Trier par date décroissante (plus sûr avec getTime)
+        const sorted = [...data].sort((a, b) => {
+          return new Date(b.date).getTime() - new Date(a.date).getTime();
+        });
+        setEntries(sorted);
+      } else {
+        setError('Impossible de récupérer les données. Vérifiez votre Token Patron.');
+      }
+    } catch (err) {
+      console.error('Erreur chargement gestion:', err);
+      setError('Erreur technique lors du chargement.');
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   useEffect(() => {
