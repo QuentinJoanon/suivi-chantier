@@ -365,8 +365,7 @@ export async function generatePatronPDF(
           const missions = summary.allMissions.join(', ');
           const hours = formatHours(summary.totalHours);
           if (missions) {
-            const missionText = missions.length > 30 ? missions.substring(0, 30) + '...' : missions;
-            row.push(`${missionText} (${hours})`);
+            row.push(`${missions}\n(${hours})`);
           } else {
             row.push(hours);
           }
@@ -389,9 +388,10 @@ export async function generatePatronPDF(
     theme: 'grid',
     styles: {
       fontSize: 9,
-      cellPadding: 4,
+      cellPadding: 3,
       valign: 'middle',
-      minCellHeight: 12
+      minCellHeight: 10,
+      overflow: 'linebreak'
     },
     headStyles: {
       fillColor: GREEN_COLOR,
